@@ -2,9 +2,10 @@
 
  Author
 
-**Abdul Rehman Khan**  
+**Abdul Rehman Khan** 
+**581798**
 CS877 – AI/ML Project  
-Electrical Engineering
+SEECS, NUST
 
 ## 1. Project Overview
 
@@ -68,6 +69,6 @@ PROTECT-90-Fault-Analysis/
 ├── results/
 │   ├── raw/
 │   └── processed/
-├── figures and tables/
+├── figures
 ```
 
