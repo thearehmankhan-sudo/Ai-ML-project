@@ -1,0 +1,9 @@
+method,task,mean,std,count
+gru_multitask_l50,FC,0.9667,0.0029,3
+gru_multitask_l50,FD,0.9984,0.0004,3
+gru_multitask_l50,FL,10.3571,0.1165,3
+gru_multitask_l50,FLI,0.9961,0.0003,3
+gru_single,FC,0.9969,0.0004,3
+gru_single,FD,0.9991,0.0002,3
+gru_single,FL,11.0168,0.2701,3
+gru_single,FLI,0.9977,0.0005,3
