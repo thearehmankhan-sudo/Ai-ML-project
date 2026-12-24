@@ -70,5 +70,6 @@ AI-ML Project/
 │   ├── raw/
 │   └── processed/
 ├── figures
+├── Tables
 ```
 
