@@ -57,6 +57,10 @@ The experimental subset contains 2,009 episodes selected from 9,022 available ep
 The input signals are organised into eight relays and six channels, with a 50 ms analysis window.
 
 
+## 4. Figures and Tables
+
+Commands for all the tables and figures of report are given in the Tables and Figures files respectively.
+
 
 ## 4. Repository Structure
 
