@@ -61,7 +61,7 @@ The input signals are organised into eight relays and six channels, with a 50 ms
 ## 4. Repository Structure
 
 ```text
-PROTECT-90-Fault-Analysis/
+AI-ML Project/
 │
 ├── README.md
 ├── AiMl Project.py
