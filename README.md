@@ -62,7 +62,7 @@ The input signals are organised into eight relays and six channels, with a 50 ms
 Commands for all the tables and figures of report are given in the Tables and Figures files respectively.
 
 
-## 4. Repository Structure
+## 5. Repository Structure
 
 ```text
 AI-ML Project/
