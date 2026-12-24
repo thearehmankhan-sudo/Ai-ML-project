@@ -1,1 +1,128 @@
+Table One
 
+\begin{table*}[!t]
+\caption{Reproduction at a 50\,ms window on PROTECT-90 (22\% subset), classification tasks. F1 for FD, macro-F1 for FC and FLI; higher is better. ``Mine'' is mean $\pm$ std over five episode-grouped folds (seed 42); ``Paper'' is the value reported by the reference study.}
+\label{tab:cls}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Model & FD mine & FD paper & FC mine & FC paper & FLI mine & FLI paper \\
+\midrule
+GRU           & $0.9993\pm0.0006$ & 0.999 & $0.9972\pm0.0016$ & 0.999 & $0.9982\pm0.0009$ & 0.994 \\
+LSTM          & $0.9969\pm0.0017$ & 0.999 & $0.9846\pm0.0034$ & 0.998 & $0.9973\pm0.0013$ & 0.996 \\
+CNN           & $0.9992\pm0.0006$ & 0.999 & $0.9835\pm0.0139$ & 0.977 & $0.9988\pm0.0007$ & 0.982 \\
+CNN-LSTM      & $0.9994\pm0.0007$ & 0.999 & $0.9941\pm0.0019$ & 0.998 & $0.9975\pm0.0010$ & 0.992 \\
+RNN           & $0.7349\pm0.0359$ & 0.963 & $0.6389\pm0.0273$ & 0.730 & $0.9788\pm0.0042$ & 0.821 \\
+Dilated CNN   & $0.9996\pm0.0002$ & 0.999 & $0.9851\pm0.0029$ & 0.993 & $0.9977\pm0.0010$ & 0.967 \\
+TCN           & $0.7292\pm0.0020$ & 0.999 & $0.6902\pm0.0090$ & 0.803 & $0.9794\pm0.0043$ & 0.964 \\
+InceptionTime & $0.9997\pm0.0005$ & 0.999 & $0.9989\pm0.0010$ & 0.999 & $0.9977\pm0.0021$ & 0.995 \\
+TFT-style     & $0.9991\pm0.0007$ & 0.999 & $0.9951\pm0.0019$ & 0.996 & $0.9990\pm0.0009$ & 0.996 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table 2
+\begin{table}[!t]
+\caption{Fault localization at 50\,ms: MAE in percent of line length (lower is better), mean $\pm$ std over five folds (seed 42), with up to 100 epochs. Gap $=$ mine $-$ paper; a positive gap means a larger error than the reference.}
+\label{tab:fl}
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Model & MAE mine & MAE paper & Gap (abs.) & Gap (\%) \\
+\midrule
+GRU           & $11.00\pm0.29$ & 7.57  & $+3.43$ & $+45.3$ \\
+LSTM          & $13.05\pm0.48$ & 9.38  & $+3.67$ & $+39.1$ \\
+CNN           & $12.65\pm0.53$ & 14.96 & $-2.31$ & $-15.4$ \\
+CNN-LSTM      & $11.80\pm0.31$ & 10.17 & $+1.63$ & $+16.0$ \\
+RNN           & $15.05\pm0.51$ & 13.56 & $+1.49$ & $+11.0$ \\
+Dilated CNN   & $13.37\pm0.75$ & 12.36 & $+1.01$ & $+8.2$ \\
+TCN           & $14.02\pm0.31$ & 13.18 & $+0.84$ & $+6.4$ \\
+InceptionTime & $11.20\pm0.91$ & 8.69  & $+2.51$ & $+28.9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table 3
+\begin{table}[!t]
+\caption{Model size and measured training cost. Parameter counts are for the FC head (11 outputs); ``Paper'' is the count reported by the reference study. Training time is wall-clock seconds per fold on a single Colab GPU, averaged over folds. Lower is cheaper.}
+\label{tab:cost}
+\centering
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+Model & Params mine & Params paper & s/fold (FC) & s/fold (FL) \\
+\midrule
+CNN           & 57,227    & 44,684    & 32  & 42  \\
+RNN           & 57,227    & 57,356    & 50  & 42  \\
+Dilated CNN   & 47,051    & 69,388    & 46  & 58  \\
+TCN           & 99,595    & 118,924   & 101 & 63  \\
+GRU           & 168,843   & 168,972   & 135 & 128 \\
+LSTM          & 224,651   & 224,780   & 233 & 173 \\
+CNN-LSTM      & 116,171   & 308,876   & 75  & 79  \\
+InceptionTime & 1,074,251 & 1,004,044 & 701 & 568 \\
+TFT-style     & 355,211   & 1,234,828 & 462 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Table 4
+
+\begin{table}[!t]
+\caption{Single-task GRU versus multi-task GRU ($\lambda=50$) at 50\,ms, mean $\pm$ std over three seeds (each seed is a five-fold mean). FD in F1, FC and FLI in macro-F1 (higher is better), FL in MAE \% of line length (lower is better).}
+\label{tab:mtl}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Task & Single-task GRU & Multi-task GRU & Change \\
+ & & ($\lambda=50$) & \\
+\midrule
+FL MAE (\%)  & $11.02\pm0.27$ & $\mathbf{10.36\pm0.12}$ & $-0.66$ ($-6.0\%$) \\
+FC macro-F1  & $0.9969\pm0.0004$ & $0.9667\pm0.0029$ & $-0.030$ \\
+FD F1        & $0.9991\pm0.0002$ & $0.9984\pm0.0004$ & $-0.0007$ \\
+FLI macro-F1 & $0.9977\pm0.0005$ & $0.9961\pm0.0003$ & $-0.0016$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Table 5
+
+\begin{table*}[!t]
+\caption{Sensitivity of the multi-task GRU to the localization loss weight $\lambda$ (seed 42, 50\,ms, five-fold mean $\pm$ std). The first row is the single-task GRU. FL in MAE \% (lower is better); the other columns are F1 or macro-F1 (higher is better).}
+\label{tab:lambda}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model & FL MAE (\%) & FC & FD & FLI \\
+\midrule
+Single-task GRU           & $11.00\pm0.29$ & $0.9972\pm0.0016$ & $0.9993\pm0.0006$ & $0.9982\pm0.0009$ \\
+Multi-task, $\lambda=1$   & $12.82\pm0.71$ & $0.9913\pm0.0035$ & $0.9997\pm0.0001$ & $0.9989\pm0.0007$ \\
+Multi-task, $\lambda=10$  & $11.16\pm0.32$ & $0.9814\pm0.0071$ & $0.9992\pm0.0006$ & $0.9988\pm0.0008$ \\
+Multi-task, $\lambda=50$  & $10.24\pm0.44$ & $0.9693\pm0.0056$ & $0.9979\pm0.0019$ & $0.9960\pm0.0019$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table 6
+
+\begin{table}[!t]
+\caption{Effect of the epoch cap on FL at 50\,ms (seed 42, five-fold mean MAE \%, lower is better).}
+\label{tab:epochs}
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Model & 25 epochs & up to 100 epochs \\
+\midrule
+GRU      & 11.91 & 11.00 \\
+LSTM     & 13.50 & 13.05 \\
+CNN      & 13.81 & 12.65 \\
+CNN-LSTM & 12.87 & 11.80 \\
+\bottomrule
+\end{tabular}
+\end{table}
